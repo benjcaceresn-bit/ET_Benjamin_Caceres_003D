@@ -54,7 +54,12 @@ def validar_cod(cod):
         print("El Codigo no puede estar vacio")
         return
     
-def agregar_recorridos(recorrido):
+def validar_precio(precio):
+    if not precio>0:
+        print("El precio debe ser mayor a 0")
+        return
+    
+def agregar_recorridos(recorrido,venta):
     cod=input("Ingrese el codigo del recorrido: ")
     validar_cod()
     origen=input("Ingrese el origen del recorrido: ").lower()
@@ -83,6 +88,31 @@ def agregar_recorridos(recorrido):
         'R005': ['Iquique', 'Arica', 310, 'cama', 'noche', False],
         'R006': ['Santiago', 'Rancagua', 90, 'normal', 'día', True],
         cod: [origen, destino, distancia, tipoBus, servicio, False]
-}
+        }
     recorrido.append(recorridos)
     print("¡Recorrido agregado con exito!")
+
+    try:
+        precio=int(input("Ingrese el precio del recorrido: "))
+    except ValueError:
+        print("Error: el precio debe ser un valor numerico")
+    else:
+        validar_precio()
+
+    try:
+        asientos=int(input("Ingrese la cantidad de asientos: "))
+    except ValueError:
+        print("Error: el numero de asientos debe ser un valor numerico")
+
+    ventas = {
+        'R001': [7990, 20],
+        'R002': [25990, 0],
+        'R003': [1990, 35],
+        'R004': [12990, 8],
+        'R005': [18990, 3],
+        'R006': [4990, 12],
+        cod: [precio, asientos]
+        }
+    venta.append(ventas)
+    print("¡Venta del recorrido agregada con exito!")
+
