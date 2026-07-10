@@ -1,3 +1,6 @@
+recorridos =[]
+vetas =[]
+
 def menu():
     print("""
 ========== MENÚ PRINCIPAL ==========
@@ -22,12 +25,12 @@ def leer_op(op):
         else:
             print("La opcion debe ser entre 1 y 6")
 
-def validar_origen(origen):
+def validar_origen():
     if not validar_origen.strip() !="":
         print("El origen no puede estar vacio")
         return
     
-def validar_destino(destino):
+def validar_destino():
     if not validar_destino.strip() !="":
         print("El destino no puede estar vacio")
         return
@@ -37,13 +40,13 @@ def validar_distanciaKm(Distancia):
         print("La distancia debe ser mayor a 0")
         return
 
-def validar_tipoBus(tipoBus):
+def validar_tipoBus():
     if not validar_tipoBus.strip() !="":
         return
     elif not validar_tipoBus=="normal" or validar_tipoBus=="semi-cama" or validar_tipoBus=="cama":
         return
     
-def validar_servicio(servicio):
+def validar_servicio():
     if not validar_servicio.strip() !="":
         return
     elif not validar_servicio=="dia" or validar_tipoBus=="noche":
@@ -116,3 +119,30 @@ def agregar_recorridos(recorrido,venta):
     venta.append(ventas)
     print("¡Venta del recorrido agregada con exito!")
 
+def main():
+    while True:
+        menu()
+        try:
+            op=int(input("Ingrese la opcion que desea: "))
+        except ValueError:
+            print("La opcion debe ser un valor numerico")
+            return op
+        match op:
+            case 1:
+                print("===ASIENTOS POR CIUDAD===")
+            case 2:
+                print("===BUSQUEDA DE RECORRIDO===")
+            case 3:
+                print("===ACTUALIZAR PRECIO===")
+            case 4:
+                print("===AGREGAR RECORRIDO===")
+                agregar_recorridos()
+            case 5:
+                print("===ELIMINAR RECORRIDO===")
+            case 6:
+                print("===SALIENDO DEL SISTEMA===")
+                break 
+
+
+
+main()
