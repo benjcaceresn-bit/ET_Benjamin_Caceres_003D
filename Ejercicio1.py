@@ -48,8 +48,15 @@ def validar_servicio(servicio):
         return
     elif not validar_servicio=="dia" or validar_tipoBus=="noche":
         return
+
+def validar_cod(cod):
+    if not validar_cod.strip() !="":
+        print("El Codigo no puede estar vacio")
+        return
     
 def agregar_recorridos(recorrido):
+    cod=input("Ingrese el codigo del recorrido: ")
+    validar_cod()
     origen=input("Ingrese el origen del recorrido: ").lower()
     validar_origen(origen)
     destino=input("Ingrese el destino del recorrido: ").lower()
@@ -68,14 +75,14 @@ def agregar_recorridos(recorrido):
     validar_servicio()
 
 
-    recorridos={
-        "Origen":origen,
-        "Destino":destino,
-        "Distancia":distancia,
-        "Tipo De Bus":tipoBus,
-        "Servicio":servicio,
-        "Tiene WIFI": False
-
-    }
+    recorridos = {
+        'R001': ['Santiago', 'Valparaíso', 120, 'normal', 'día', True],
+        'R002': ['Santiago', 'Concepción', 500, 'cama', 'noche', True],
+        'R003': ['La Serena', 'Coquimbo', 15, 'normal', 'día', False],
+        'R004': ['Temuco', 'Valdivia', 165, 'semi-cama', 'día', True],
+        'R005': ['Iquique', 'Arica', 310, 'cama', 'noche', False],
+        'R006': ['Santiago', 'Rancagua', 90, 'normal', 'día', True],
+        cod: [origen, destino, distancia, tipoBus, servicio, False]
+}
     recorrido.append(recorridos)
     print("¡Recorrido agregado con exito!")
